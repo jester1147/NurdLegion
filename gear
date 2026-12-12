@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NURDLEGION // Gear Hub</title>
+  <meta name="description" content="The official NurdLegion dual-PC streaming, audio, camera, and creator gear hub." />
+  <style>
+    :root {
+      --bg-obsidian: #07090f;
+      --bg-panel: #0d111b;
+      --bg-card: #121826;
+      --bg-card-hover: #172033;
+      --border-subtle: #1f2a40;
+      --border-bright: #2e3f60;
+      --text-primary: #eef2ff;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --ember-blue: #38bdf8;
+      --ember-deep: #2563eb;
+      --status-online: #10b981;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10), transparent 40%),
+        linear-gradient(rgba(31, 42, 64, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 42, 64, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: linear-gradient(180deg, #0d121e 0%, #090d16 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--ember-blue); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--status-online);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-online);
+      box-shadow: 0 0 8px var(--status-online);
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 5px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover {
+      border-color: var(--ember-blue);
+      color: var(--text-primary);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    .hero {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember-blue);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 680px;
+      font-size: 0.98rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 32px;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--ember-blue);
+      color: var(--ember-blue);
+    }
+
+    .section-block {
+      margin-bottom: 36px;
+    }
+
+    .section-block.hidden {
+      display: none;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ember-blue);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--ember-blue);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--ember-deep), #1d4ed8);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .disclosure {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--ember-blue);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">NURDLEGION <span>// GEAR HUB</span></a>
+    <div class="topbar-right">
+      <span class="pill"><span class="pill-dot"></span>DARK HORSE RIG</span>
+      <a class="nav-link" href="./index.html">&larr; Back to Hub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Verified Loadout // Dual-PC Broadcast Stack</div>
+      <h1>NurdLegion Stream &amp; Creator Gear</h1>
+      <p>The exact audio, control, capture, camera, and dual-PC hardware powering the NurdLegion desk. Filter by category below.</p>
+    </section>
+
+    <div class="filters" role="tablist" aria-label="Gear categories">
+      <button class="filter-btn active" data-filter="all">All Gear</button>
+      <button class="filter-btn" data-filter="audio">Audio</button>
+      <button class="filter-btn" data-filter="control">Control &amp; Capture</button>
+      <button class="filter-btn" data-filter="cameras">Cameras &amp; Displays</button>
+      <button class="filter-btn" data-filter="pcs">Dual-PC Rigs</button>
+      <button class="filter-btn" data-filter="peripherals">Peripherals</button>
+    </div>
+
+    <!-- 01 // AUDIO -->
+    <section class="section-block" data-cat="audio">
+      <div class="section-label">01 // Audio &amp; Voice</div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">BEACN Mic</div>
+              <span class="tag">DYNAMIC USB-C</span>
+            </div>
+            <div class="card-desc">Broadcast dynamic microphone with onboard DSP, real-time noise suppression, and clean vocal presence off a low-profile boom arm.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=BEACN+Mic" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">BEACN Mix Create</div>
+              <span class="tag">AUDIO ROUTER</span>
+            </div>
+            <div class="card-desc">Hardware audio controller for submixes—separate game, Discord, music, and stream feeds on the fly across both PCs.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=BEACN+Mix+Create" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">SteelSeries Arctis Pro Wireless</div>
+              <span class="tag">HEADSET</span>
+            </div>
+            <div class="card-desc">Dual-battery hot-swap wireless headset with dedicated base station for zero-downtime long stream sessions.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=SteelSeries+Arctis+Pro+Wireless" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 // CONTROL & CAPTURE -->
+    <section class="section-block" data-cat="control">
+      <div class="section-label">02 // Stream Control &amp; Capture</div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Elgato Stream Deck XL</div>
+              <span class="tag">32-KEY DECK</span>
+            </div>
+            <div class="card-desc">Primary Game PC command deck for one-tap OBS scenes, mic mute, lighting triggers, and soundboard macros.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=Elgato+Stream+Deck+XL" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Elgato Stream Deck Mini</div>
+              <span class="tag">6-KEY DECK</span>
+            </div>
+            <div class="card-desc">Compact Stream PC companion deck for quick broadcast switches and dedicated production triggers.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=Elgato+Stream+Deck+Mini" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">AVerMedia Live Gamer 4K</div>
+              <span class="tag">4K60 HDR PCIe</span>
+            </div>
+            <div class="card-desc">Internal PCIe capture card feeding ultra-low-latency 4K gameplay from the Game PC straight into the Stream PC.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=AVerMedia+Live+Gamer+4K" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">12.3&quot; Stretched Bar Touchscreen</div>
+              <span class="tag">TOUCH DECK</span>
+            </div>
+            <div class="card-desc">Dedicated secondary touch bar under the ultrawide running custom NurdLegion HTML touch decks and live status widgets.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=12.3+inch+stretched+bar+touchscreen+monitor" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 // CAMERAS & DISPLAYS -->
+    <section class="section-block" data-cat="cameras">
+      <div class="section-label">03 // Multi-Cam &amp; Displays</div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Logitech StreamCam (&times;2)</div>
+              <span class="tag">1080p60 USB-C</span>
+            </div>
+            <div class="card-desc">Primary face and desk angles on the Stream PC for smooth 60fps multi-cam broadcast switching.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=Logitech+StreamCam" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Logitech C920 Webcams (&times;3)</div>
+              <span class="tag">MULTI-ANGLE</span>
+            </div>
+            <div class="card-desc">Workhorse secondary angles covering peripherals, wide room shots, and utility views without breaking the bank.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=Logitech+C920" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Acer Multi-Monitor Array</div>
+              <span class="tag">34&quot; UW + 32&quot; + 2&times;27&quot;</span>
+            </div>
+            <div class="card-desc">Triple-monitor Game PC setup (32&quot; curved + 2&times;27&quot;) paired with a 34&quot; Acer Ultrawide on the Stream PC for OBS, chat, and alerts.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=Acer+34+inch+ultrawide+gaming+monitor" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 // DUAL-PC RIGS -->
+    <section class="section-block" data-cat="pcs">
+      <div class="section-label">04 // Dual-PC Powerhouse</div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Game PC (Primary Rig)</div>
+              <span class="tag">7800X3D &middot; 2&times;3060 Ti</span>
+            </div>
+            <div class="card-desc">AMD Ryzen 7 7800X3D, dual NVIDIA RTX 3060 Ti (16GB pooled VRAM), and 64GB DDR5 handling high-FPS gaming and local AI burst workloads.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=AMD+Ryzen+7+7800X3D" target="_blank" rel="noopener sponsored">Check CPU</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Stream PC (Broadcast Rig)</div>
+              <span class="tag">5800X3D &middot; RTX 2060</span>
+            </div>
+            <div class="card-desc">Dedicated encoding and production machine running OBS, 5 cameras, AVerMedia 4K capture, and stream overlays so the Game PC never drops a frame.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=AMD+Ryzen+7+5800X3D" target="_blank" rel="noopener sponsored">Check CPU</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 // PERIPHERALS -->
+    <section class="section-block" data-cat="peripherals">
+      <div class="section-label">05 // Keyboards &amp; Mice</div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Logitech Pro X TKL &amp; Drop TKL</div>
+              <span class="tag">TKL MECHANICAL</span>
+            </div>
+            <div class="card-desc">Compact tenkeyless boards on both desks to keep mouse real estate wide open and mic boom clearance clean.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=Logitech+G+PRO+X+TKL" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title">Logitech G903 &amp; G502 Lightspeed</div>
+              <span class="tag">WIRELESS</span>
+            </div>
+            <div class="card-desc">Low-latency Lightspeed wireless mice across the gaming, streaming, and Linux workstation desks.</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.amazon.com/s?k=Logitech+G903+Lightspeed" target="_blank" rel="noopener sponsored">Check Price</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="disclosure">#ad // As an Amazon Associate, NurdLegion earns from qualifying purchases. Partner links support the channel at no extra cost to you.</p>
+
+    <footer>
+      <span>NURDLEGION // DARK HORSE INFRASTRUCTURE // 2026</span>
+      <div>
+        <a href="./index.html">HUB</a> &nbsp;&middot;&nbsp;
+        <a href="./privacy.html">PRIVACY POLICY</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const sections = document.querySelectorAll(".section-block");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        sections.forEach((sec) => {
+          sec.classList.toggle("hidden", filter !== "all" && sec.dataset.cat !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
