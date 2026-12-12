@@ -1,4 +1,4 @@
-
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -115,7 +115,7 @@
     }
 
     main {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 40px 24px 72px;
     }
@@ -318,14 +318,14 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -340,70 +340,19 @@
       transform: translateY(-2px);
     }
 
-    .card-head {
+    /* 120x120 PRODUCT IMAGE ON LEFT + TEXT/CHIPS ON RIGHT */
+    .card-body {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      align-items: flex-start;
+      gap: 16px;
     }
 
-    .icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ember-blue);
-      flex-shrink: 0;
-    }
-
-    .icon-box svg { width: 20px; height: 20px; }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.25;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .card-desc {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    /* THUMBNAIL + CHECK PRICE ACTION ROW */
-    .action-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .thumb-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
+    .product-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
       background: #090d16;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(56, 189, 248, 0.22);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -412,30 +361,66 @@
       color: var(--ember-blue);
     }
 
-    .thumb-box img {
+    .product-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .thumb-box svg {
-      width: 20px;
-      height: 20px;
+    .product-img svg {
+      width: 38px;
+      height: 38px;
       display: none;
     }
 
-    .thumb-box.fallback img { display: none; }
-    .thumb-box.fallback svg { display: block; }
+    .product-img.fallback img { display: none; }
+    .product-img.fallback svg { display: block; }
 
+    .card-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* FULL-WIDTH CHECK PRICE BUTTON */
     .btn-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      flex: 1;
-      height: 48px;
-      padding: 0 14px;
+      width: 100%;
+      padding: 10px 14px;
       border-radius: 8px;
       font-family: var(--font-mono);
       font-size: 0.8rem;
@@ -480,6 +465,12 @@
 
     footer a { color: var(--text-secondary); text-decoration: none; }
     footer a:hover { color: var(--ember-blue); }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .card-body { flex-direction: column; }
+      .product-img { width: 100%; height: 160px; }
+    }
   </style>
 </head>
 <body>
@@ -580,63 +571,48 @@
       </div>
       <div class="grid">
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-              </div>
-              <div class="card-title">BEACN Mic</div>
-            </div>
-            <div class="chips"><span class="chip">Dynamic USB-C</span><span class="chip">Onboard DSP</span><span class="chip">RGB Ring</span></div>
-            <div class="card-desc">Broadcast dynamic microphone with real-time noise suppression and clean vocal presence off a low-profile boom arm.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/beacn-mic.jpg" alt="BEACN Mic" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0bokfAw5" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">BEACN Mic</div>
+              <div class="chips"><span class="chip">Dynamic USB-C</span><span class="chip">Onboard DSP</span></div>
+              <div class="card-desc">Broadcast dynamic mic with real-time noise suppression and clean vocal presence off a low-profile boom arm.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0bokfAw5" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-              </div>
-              <div class="card-title">BEACN Mix Create</div>
-            </div>
-            <div class="chips"><span class="chip">Audio Router</span><span class="chip">5&quot; Screen</span><span class="chip">Submixes</span></div>
-            <div class="card-desc">Hardware audio controller for submixes—separate game, Discord, music, and stream feeds on the fly across both PCs.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/beacn-mix-create.jpg" alt="BEACN Mix Create" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B05ei1twS" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">BEACN Mix Create</div>
+              <div class="chips"><span class="chip">Audio Router</span><span class="chip">5&quot; Screen</span></div>
+              <div class="card-desc">Hardware audio controller for submixes—separate game, Discord, music, and stream feeds across both PCs.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B05ei1twS" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-              </div>
-              <div class="card-title">SteelSeries Arctis Pro Wireless</div>
-            </div>
-            <div class="chips"><span class="chip">Dual-Battery</span><span class="chip">2.4G Lossless</span><span class="chip">Base Station</span></div>
-            <div class="card-desc">Hot-swap wireless headset with dedicated base station for zero-downtime long stream sessions.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/arctis-pro-wireless.jpg" alt="SteelSeries Arctis Pro Wireless" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B06wTvAgQ" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">SteelSeries Arctis Pro Wireless</div>
+              <div class="chips"><span class="chip">Dual-Battery</span><span class="chip">2.4G Lossless</span></div>
+              <div class="card-desc">Hot-swap wireless headset with dedicated base station for zero-downtime long stream sessions.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B06wTvAgQ" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
       </div>
     </section>
@@ -649,63 +625,48 @@
       </div>
       <div class="grid">
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
-              </div>
-              <div class="card-title">Elgato Stream Deck XL</div>
-            </div>
-            <div class="chips"><span class="chip">32 LCD Keys</span><span class="chip">Game PC</span></div>
-            <div class="card-desc">Primary command deck for one-tap OBS scenes, mic mute, lighting triggers, and soundboard macros.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/stream-deck-xl.jpg" alt="Elgato Stream Deck XL" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0jf5Q4ZS" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Elgato Stream Deck XL</div>
+              <div class="chips"><span class="chip">32 LCD Keys</span><span class="chip">Game PC</span></div>
+              <div class="card-desc">Primary command deck for one-tap OBS scenes, mic mute, lighting triggers, and soundboard macros.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0jf5Q4ZS" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
-              </div>
-              <div class="card-title">Elgato Stream Deck Mini</div>
-            </div>
-            <div class="chips"><span class="chip">6 LCD Keys</span><span class="chip">Stream PC</span></div>
-            <div class="card-desc">Compact Stream PC companion deck for quick broadcast switches and dedicated production triggers.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/stream-deck-mini.jpg" alt="Elgato Stream Deck Mini" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0hxL2qU2" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Elgato Stream Deck Mini</div>
+              <div class="chips"><span class="chip">6 LCD Keys</span><span class="chip">Stream PC</span></div>
+              <div class="card-desc">Compact Stream PC companion deck for quick broadcast switches and dedicated production triggers.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0hxL2qU2" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/></svg>
-              </div>
-              <div class="card-title">AVerMedia Live Gamer 4K</div>
-            </div>
-            <div class="chips"><span class="chip">4K60 HDR</span><span class="chip">Internal PCIe</span></div>
-            <div class="card-desc">Ultra-low-latency internal capture card feeding 4K gameplay from the Game PC straight into the Stream PC.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/live-gamer-4k.jpg" alt="AVerMedia Live Gamer 4K" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="18" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B04JLXWbh" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">AVerMedia Live Gamer 4K</div>
+              <div class="chips"><span class="chip">4K60 HDR</span><span class="chip">Internal PCIe</span></div>
+              <div class="card-desc">Ultra-low-latency internal capture card feeding 4K gameplay from the Game PC straight into the Stream PC.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B04JLXWbh" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
       </div>
     </section>
@@ -718,83 +679,63 @@
       </div>
       <div class="grid">
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="5" width="22" height="11" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
-              </div>
-              <div class="card-title">Acer 34&quot; Ultrawide Monitor</div>
-            </div>
-            <div class="chips"><span class="chip">34&quot; Ultrawide</span><span class="chip">Stream PC</span></div>
-            <div class="card-desc">Wide broadcast command display running OBS Studio, live chat, alerts, and multi-cam monitoring side by side.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/acer-34-ultrawide.jpg" alt="Acer 34-inch Ultrawide" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="5" width="22" height="11" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="5" width="22" height="11" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0aXdO0m3" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Acer 34&quot; Ultrawide Monitor</div>
+              <div class="chips"><span class="chip">34&quot; Ultrawide</span><span class="chip">Stream PC</span></div>
+              <div class="card-desc">Wide broadcast command display running OBS Studio, live chat, alerts, and multi-cam monitoring side by side.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0aXdO0m3" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5c6 2 14 2 20 0v11c-6 2-14 2-20 0V5z"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="17" x2="12" y2="20"/></svg>
-              </div>
-              <div class="card-title">Acer 32&quot; Curved Monitor</div>
-            </div>
-            <div class="chips"><span class="chip">32&quot; Curved</span><span class="chip">Game PC Center</span></div>
-            <div class="card-desc">Primary center gaming panel on the Game PC delivering immersive curved FOV for main gameplay.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/acer-32-curved.jpg" alt="Acer 32-inch Curved" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5c6 2 14 2 20 0v11c-6 2-14 2-20 0V5z"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5c6 2 14 2 20 0v11c-6 2-14 2-20 0V5z"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="17" x2="12" y2="20"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0fUFxIaB" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Acer 32&quot; Curved Monitor</div>
+              <div class="chips"><span class="chip">32&quot; Curved</span><span class="chip">Game PC Center</span></div>
+              <div class="card-desc">Primary center gaming panel on the Game PC delivering immersive curved FOV for main gameplay.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0fUFxIaB" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="9" height="12" rx="1.5"/><rect x="13" y="4" width="9" height="12" rx="1.5"/><line x1="6" y1="20" x2="18" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
-              </div>
-              <div class="card-title">Acer 27&quot; Monitors (&times;2)</div>
-            </div>
-            <div class="chips"><span class="chip">Dual 27&quot;</span><span class="chip">Game PC Wings</span></div>
-            <div class="card-desc">Flanking wing displays for Discord, dashboards, reference docs, and live system telemetry without alt-tabbing.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/acer-27-monitor.jpg" alt="Acer 27-inch Monitor" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="9" height="12" rx="1.5"/><rect x="13" y="4" width="9" height="12" rx="1.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="9" height="12" rx="1.5"/><rect x="13" y="4" width="9" height="12" rx="1.5"/><line x1="6" y1="20" x2="18" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0efgdbqA" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Acer 27&quot; Monitors (&times;2)</div>
+              <div class="chips"><span class="chip">Dual 27&quot;</span><span class="chip">Game PC Wings</span></div>
+              <div class="card-desc">Flanking wing displays for Discord, dashboards, reference docs, and live system telemetry without alt-tabbing.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0efgdbqA" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
-              </div>
-              <div class="card-title">12.3&quot; Stretched Bar Touchscreen</div>
-            </div>
-            <div class="chips"><span class="chip">Touch Bar</span><span class="chip">Custom Deck</span></div>
-            <div class="card-desc">Dedicated secondary touch strip under the ultrawide running custom NurdLegion HTML touch decks and live status widgets.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/touch-bar-12.jpg" alt="12.3-inch Touch Bar" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="8" rx="2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0d4ngZd7" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">12.3&quot; Stretched Bar Touchscreen</div>
+              <div class="chips"><span class="chip">Touch Bar</span><span class="chip">Custom Deck</span></div>
+              <div class="card-desc">Dedicated secondary touch strip under the ultrawide running custom NurdLegion HTML touch decks and live status widgets.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0d4ngZd7" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
       </div>
     </section>
@@ -807,43 +748,33 @@
       </div>
       <div class="grid">
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              </div>
-              <div class="card-title">Logitech StreamCam (&times;2)</div>
-            </div>
-            <div class="chips"><span class="chip">1080p60</span><span class="chip">USB-C</span><span class="chip">Primary Angles</span></div>
-            <div class="card-desc">Primary face and desk angles on the Stream PC for smooth 60fps multi-cam broadcast switching.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/logitech-streamcam.jpg" alt="Logitech StreamCam" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B00mR42BW" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Logitech StreamCam (&times;2)</div>
+              <div class="chips"><span class="chip">1080p60</span><span class="chip">USB-C</span></div>
+              <div class="card-desc">Primary face and desk angles on the Stream PC for smooth 60fps multi-cam broadcast switching.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B00mR42BW" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2"/><path d="M7 20h10"/><path d="M9 16l-1 4"/><path d="M15 16l1 4"/></svg>
-              </div>
-              <div class="card-title">Logitech C920 Webcams (&times;3)</div>
-            </div>
-            <div class="chips"><span class="chip">1080p</span><span class="chip">3&times; Utility Cams</span></div>
-            <div class="card-desc">Workhorse secondary angles covering peripherals, wide room shots, and utility views without breaking the bank.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/logitech-c920.jpg" alt="Logitech C920" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2"/><path d="M7 20h10"/><path d="M9 16l-1 4"/><path d="M15 16l1 4"/></svg>
             </div>
-            <a class="btn-outline" href="https://link.amazon/B0aIdAXwU" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Logitech C920 Webcams (&times;3)</div>
+              <div class="chips"><span class="chip">1080p</span><span class="chip">3&times; Utility Cams</span></div>
+              <div class="card-desc">Workhorse secondary angles covering peripherals, wide room shots, and utility views without breaking the bank.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://link.amazon/B0aIdAXwU" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
       </div>
     </section>
@@ -856,43 +787,33 @@
       </div>
       <div class="grid">
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6.01" y2="10"/><line x1="10" y1="10" x2="10.01" y2="10"/><line x1="14" y1="10" x2="14.01" y2="10"/><line x1="18" y1="10" x2="18.01" y2="10"/><line x1="7" y1="14" x2="17" y2="14"/></svg>
-              </div>
-              <div class="card-title">Logitech Pro X TKL &amp; Drop TKL</div>
-            </div>
-            <div class="chips"><span class="chip">TKL Mechanical</span><span class="chip">Dual-Desk</span></div>
-            <div class="card-desc">Compact tenkeyless boards on both desks to keep mouse real estate wide open and mic boom clearance clean.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/logitech-pro-x-tkl.jpg" alt="Logitech Pro X TKL" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="7" y1="14" x2="17" y2="14"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6.01" y2="10"/><line x1="10" y1="10" x2="10.01" y2="10"/><line x1="14" y1="10" x2="14.01" y2="10"/><line x1="18" y1="10" x2="18.01" y2="10"/><line x1="7" y1="14" x2="17" y2="14"/></svg>
             </div>
-            <a class="btn-outline" href="https://www.amazon.com/s?k=Logitech+G+PRO+X+TKL" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Logitech Pro X TKL &amp; Drop TKL</div>
+              <div class="chips"><span class="chip">TKL Mechanical</span><span class="chip">Dual-Desk</span></div>
+              <div class="card-desc">Compact tenkeyless boards on both desks to keep mouse real estate wide open and mic boom clearance clean.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://www.amazon.com/s?k=Logitech+G+PRO+X+TKL" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
 
         <article class="card">
-          <div>
-            <div class="card-head">
-              <div class="icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="6"/><line x1="12" y1="6" x2="12" y2="10"/></svg>
-              </div>
-              <div class="card-title">Logitech G903 &amp; G502 Lightspeed</div>
-            </div>
-            <div class="chips"><span class="chip">Lightspeed Wireless</span><span class="chip">HERO Sensor</span></div>
-            <div class="card-desc">Low-latency wireless mice across the gaming, streaming, and Linux workstation desks.</div>
-          </div>
-          <div class="action-row">
-            <div class="thumb-box">
+          <div class="card-body">
+            <div class="product-img">
               <img src="./assets/gear/logitech-g903.jpg" alt="Logitech G903 Lightspeed" onerror="this.parentElement.classList.add('fallback')" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="6"/><line x1="12" y1="6" x2="12" y2="10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="6"/><line x1="12" y1="6" x2="12" y2="10"/></svg>
             </div>
-            <a class="btn-outline" href="https://www.amazon.com/s?k=Logitech+G903+Lightspeed" target="_blank" rel="noopener sponsored">Check Price</a>
+            <div class="card-content">
+              <div class="card-title">Logitech G903 &amp; G502 Lightspeed</div>
+              <div class="chips"><span class="chip">Lightspeed Wireless</span><span class="chip">HERO Sensor</span></div>
+              <div class="card-desc">Low-latency wireless mice across the gaming, streaming, and Linux workstation desks.</div>
+            </div>
           </div>
+          <a class="btn-outline" href="https://www.amazon.com/s?k=Logitech+G903+Lightspeed" target="_blank" rel="noopener sponsored">Check Price</a>
         </article>
       </div>
     </section>
